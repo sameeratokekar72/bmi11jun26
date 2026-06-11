@@ -1,0 +1,23 @@
+*{
+	font-size:33px;
+	text-align:center;
+	font-family:Courier;
+}	
+.nav{
+	background-color:black;		
+}
+.nav a {
+	color:white;
+	text-decoration:none;
+	margin:10%;
+}
+body{
+	background-color:azure;
+}
+table{
+	width:65%;
+	margin:auto;
+}
+td{
+	padding:1%;
+}		

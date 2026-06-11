@@ -1,0 +1,87 @@
+<html>
+	<head>
+		<title>
+		</title>
+		<link rel="stylesheet" href="mystyle.css"/>
+		<script>
+			function compute(event)
+			{
+				event.preventDefault();
+				let wt=localStorage.getItem("wt");
+				let hm=localStorage.getItem("hm");
+				let msg=document.getElementById("id_msg");
+			
+				let bmi=wt/(hm**2);		
+				bmi=bmi.toFixed(2);
+				if(bmi<18.5)
+					msg.textContent=bmi+" Underweight";
+				else if(bmi<23)
+					msg.textContent=bmi+" Normal";
+				else if(bmi<25)
+					msg.textContent=bmi+" Overweight";
+				else
+					msg.textContent=bmi+" Obese";
+			}
+		</script>
+	</head>	
+	<body>
+		<div class="nav">
+			<a href="index.html">Home</a>
+			<a href="aboutus.html">AboutUs</a>
+		</div>
+		<h1>BMI calci</h1>
+		<h2 id="id_data"></h2>
+		<script>
+			let name=localStorage.getItem("name");
+			if(name===null)
+			{
+				alert("shana bantai");
+				window.location.href="index.html";
+			}
+			let age=localStorage.getItem("age");
+			let wt=localStorage.getItem("wt");
+			let hm=localStorage.getItem("hm");
+			let data=document.getElementById("id_data");
+			data.textContent="Name = "+name+" Age = "+age+" Weight = "+wt+" Height = "+hm+"(meters)"; 
+		</script>
+		<form onsubmit="compute(event)">
+			<input type="submit" value="Find BMI"/>
+		</form>
+		<h2 id="id_msg"></h2>
+		<label>BMI VALUE INTERPRETATION</label>
+		<table border="5">
+			<tr>
+				<td>
+					<18.5
+				</td>
+				<td>
+					Underweight	
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<23
+				</td>
+				<td>
+					Normal	
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<25
+				</td>
+				<td>
+					Overweight	
+				</td>
+			</tr>
+			<tr>
+				<td>
+					>=25
+				</td>
+				<td>
+					Obese	
+				</td>
+			</tr>
+		</table>
+	</body>
+</html>

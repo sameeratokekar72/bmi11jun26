@@ -1,0 +1,155 @@
+<html>
+	<head>
+		<title>BMI Calci</title>
+		<link rel="stylesheet" href="mystyle.css"/>
+		<script>
+			function check(event)
+			{
+				event.preventDefault();
+				let name=document.getElementById("id_name");
+				let age=document.getElementById("id_age");
+				let wt=document.getElementById("id_wt");
+				let ft=document.getElementById("id_ft");
+				let inch=document.getElementById("id_inch");
+				if(name.value==="")
+				{
+					alert("Please enter name ");
+					name.focus();
+					return;
+				}
+				if(!name.value.match(/^[A-Za-z ]+$/))
+				{
+					alert("Name should contain only alphabets ");
+					name.focus();
+					return;
+				}
+				if(name.value.length<2)
+				{
+					alert("Name should be min 2 characters ");
+					name.focus();
+					return;
+				}
+				if(age.value==="")
+				{
+					alert("Please enter age ");
+					age.focus();
+					return;
+				}
+				let a = parseFloat(age.value);
+				if((a<1)||(a>100))
+				{
+					alert("Age should be between 1 to 100 ");
+					age.focus();
+					return;
+				}
+				if(wt.value==="")
+				{
+					alert("Please enter weight ");
+					wt.focus();
+					return;
+				}
+				let w=parseFloat(wt.value);
+				if(w<10)
+				{
+					alert("Weight should be min 10 kg")
+					wt.focus();
+					return;
+				}
+				if(ft.value==="")
+				{
+					alert("Please enter feet ");
+					ft.focus();
+					return;
+				}
+				let f=parseFloat(ft.value);		
+				if((f<1)||(f>7))
+				{
+					alert("Feet should be between 1 to 7 ");
+					ft.focus();
+					return;
+				}
+				if(inch.value==="")
+				{
+					alert("Please enter inch ");
+					inch.focus();
+					return;
+				}
+				let i=parseFloat(inch.value);		
+				if((i<0)||(i>11))
+				{
+					alert("Inches should be between 0 to 11 ");
+					inch.focus();
+					return;
+				}
+				let hm=((f*12)+i)*0.0254;
+			
+				localStorage.setItem("name",name.value);
+				localStorage.setItem("age",a);
+				localStorage.setItem("wt",w);
+				localStorage.setItem("hm",hm);
+				window.location.href="bmicalci.html";
+			}
+		</script>
+	</head>
+	<body>
+		<div class="nav">
+			<a href="index.html">Home</a>
+			<a href="aboutus.html">AboutUs</a>
+		</div>
+		<script>	
+			localStorage.removeItem("name");
+			localStorage.removeItem("age");
+			localStorage.removeItem("wt");
+			localStorage.removeItem("hm");
+		</script>
+		<h1>Fill the form</h1>
+		<form onsubmit="check(event)">
+			<table border="5">
+				<tr>
+					<td>
+						<label>Name</label>
+					</td>
+					<td>
+						<input type="text" id="id_name" placeholder="Enter your name"/>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<label>Age</label>
+					</td>
+					<td>
+						<input type="number" id="id_age" placeholder="Enter your age"/>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<label>Weight</label>
+					</td>
+					<td>
+						<input type="number" id="id_wt" step="0.01" placeholder="Enter your weight"/>
+					</td>
+				</tr>
+
+				<tr>
+					<td>
+						<label>Feet</label>
+					</td>
+					<td>
+						<input type="number" step="0.01" id="id_ft" placeholder="Enter Feet"/>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<label>Inches</label>
+					</td>
+					<td>
+						<input type="number" step="0.01" id="id_inch" placeholder="Enter inches"/>
+					</td>
+				</tr>	
+			</table>
+			<br>
+			<input type="submit">
+			<input type="reset">
+		</form>
+	</body>
+</html>
